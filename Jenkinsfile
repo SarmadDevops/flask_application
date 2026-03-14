@@ -1,24 +1,43 @@
 pipeline {
     agent any
+
     stages {
-        stage('Clone Code') {
+        stage('Checkout Info') {
             steps {
-                // Replace with your GitHub repository URL
-               git branch: 'main', url: 'https://github.com/SarmadDevops/flask_application.git'
+                sh 'pwd'
+                sh 'ls -la'
             }
         }
+
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t flask-app:latest .'
+                sh 'docker compose build --no-cache'
             }
         }
+
         stage('Deploy with Docker Compose') {
             steps {
-                // Stop existing containers if they are running
                 sh 'docker compose down || true'
-                // Start the application, rebuilding the flask image
-                sh 'docker compose up -d --build'
+                sh 'docker compose up -d'
             }
+        }
+
+        stage('Verify Running Containers') {
+            steps {
+                sh 'docker ps -a'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline finished'
+        }
+        success {
+            echo 'Deployment successful'
+        }
+        failure {
+            echo 'Deployment failed'
         }
     }
 }
