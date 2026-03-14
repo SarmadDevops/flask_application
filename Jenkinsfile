@@ -4,7 +4,7 @@ pipeline {
         stage('Clone Code') {
             steps {
                 // Replace with your GitHub repository URL
-                git branch: 'main', url: '[https://github.com/SarmadDevops/flask_application.git](https://github.com/SarmadDevops/flask_application.git)'
+               git branch: 'main', url: 'https://github.com/SarmadDevops/flask_application.git'
             }
         }
         stage('Build Docker Image') {
